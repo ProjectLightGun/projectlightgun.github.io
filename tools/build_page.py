@@ -1,5 +1,6 @@
 import sys, markdown
 src, out = sys.argv[1], sys.argv[2]
+title = sys.argv[3] if len(sys.argv) > 3 else "Privacy Policy"  # optional page title
 md = open(src, encoding="utf-8").read()
 md = md.split("\n", 1)[1]  # the logo + "Privacy Policy" header replace the markdown title
 body = markdown.markdown(md)
@@ -9,7 +10,7 @@ page = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy | Project Light Gun</title>
+<title>""" + title + """ | Project Light Gun</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <style>
 @font-face{font-family:"Tektur";src:url(../assets/tektur.woff) format("woff");font-weight:400 900;font-display:swap}
@@ -40,7 +41,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:1.6rem}
 <div class="wrap">
 <header>
 <img src="../assets/logo.png" alt="Project Light Gun">
-<h1>Privacy Policy</h1>
+<h1>""" + title + """</h1>
 </header>
 <main>
 """ + body + """
