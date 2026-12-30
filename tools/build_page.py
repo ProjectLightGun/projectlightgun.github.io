@@ -5,6 +5,19 @@ md = open(src, encoding="utf-8").read()
 md = md.split("\n", 1)[1]  # the logo + "Privacy Policy" header replace the markdown title
 body = markdown.markdown(md)
 
+# "buy" as the 4th argument adds the itch.io button under the title and before the last section
+buy_css = buy = ""
+if len(sys.argv) > 4 and sys.argv[4] == "buy":
+    buy_css = """.buy{text-align:center;margin:1.4rem 0}
+.buy a{display:inline-block;background:var(--orange);color:#0e0e0f;font-weight:700;font-size:1.15rem;line-height:1.3;text-decoration:none;padding:.8rem 1.6rem;border-radius:8px}
+.buy a:hover{background:#ff9a52;color:#0e0e0f}
+.buy a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.buy span{display:block;color:var(--muted);font-size:.9rem;margin-top:.5rem}
+"""
+    buy = '''<div class="buy"><a href="https://gameonscorpio.itch.io/project-light-gun">Get Project Light Gun</a><span>On itch.io, for Meta Quest 3 and 3S</span></div>\n'''
+    start, end = body.rsplit("<h2>", 1)
+    body = start + buy + "<h2>" + end
+
 page = """<!doctype html>
 <html lang="en">
 <head>
@@ -35,14 +48,14 @@ a{color:var(--orange2)}
 a:hover{color:#fff}
 footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:1.6rem}
 @media (max-width:520px){main{padding:1.2rem 1.1rem}body{font-size:16px}}
-</style>
+""" + buy_css + """</style>
 </head>
 <body>
 <div class="wrap">
 <header>
 <img src="../assets/logo.png" alt="Project Light Gun">
 <h1>""" + title + """</h1>
-</header>
+""" + buy + """</header>
 <main>
 """ + body + """
 </main>
